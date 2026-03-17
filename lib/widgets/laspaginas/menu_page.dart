@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+import '../mi_drawer.dart';
+
+class MenuPage extends StatelessWidget {
+  const MenuPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Menú Virtual')),
+      drawer: const MiDrawer(),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Descubre nuestras delicias', style: TextStyle(fontSize: 22, color: Colors.black54)),
+            const SizedBox(height: 20),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(15),
+              child: Image.network(
+                'https://raw.githubusercontent.com/emma-ortiz/imagenes-flutter/refs/heads/main/calabaza.jpg',
+                width: 200,
+                height: 200,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
